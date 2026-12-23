@@ -178,11 +178,11 @@ public void deposer() {
         // méthode pour afficher les dépots à une date donné
     public void lister(LocalDate date) {
         boolean trouve = false;                          // Pour savoir s'il y à des dépots à afficher 
-        for (int i = 0; i < tabDepots.length; i++) {
+        for (int i = 0; i < nbreDepots; i++) {
             LocalDate dateDepot = tabDepots[i].getDateD().toLocalDate();            //toLocalDate pour ne garder que la date
             if (date.equals(dateDepot)) {
                 System.out.println(tabDepots[i]);
-                trouve = false;
+                trouve = true;
             }
         }
         if (trouve == false) {
@@ -198,7 +198,7 @@ public void deposer() {
         }
 
         boolean trouve = false;
-        for (int i = 0; i <= tabDepots.length; i++) {
+        for (int i = 0; i < nbreDepots; i++) {
             LocalDate dateDepot = tabDepots[i].getDateD().toLocalDate();          //toLocalDate pour ne garder que la date
             Client e = tabDepots[i].getClient();
             if ((dateDepot.equals(dateDeb) || dateDepot.isAfter(dateDeb)) && (dateDepot.equals(dateFin) || dateDepot.isBefore(dateFin)) && e == c) {      // pour ne garder que les dépots entre les dates données et du client voulue.
@@ -262,7 +262,7 @@ public void deposer() {
         nbreClients=0;
         while(line != null){
             Client cl=null;
-            String[] infos = line.split(":");
+            String[] infos = line.split(";");
             if(infos.length==2){
                 cl=new Client(infos[0],infos[1]);
             }

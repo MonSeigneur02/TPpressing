@@ -58,7 +58,7 @@ public class Client {
     }
     public String versFichier(){
         String data=nom+";"+tel;
-        if (email==null || email.equals(" ")){
+        if (email!=null){
            data += ";"+ email; 
         }
        return data;
